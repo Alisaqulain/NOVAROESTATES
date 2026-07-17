@@ -16,8 +16,8 @@ export default function FAQ() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="faq" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+    <section id="faq" className="section-padding relative">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Questions"
           title="Frequently Asked Questions"

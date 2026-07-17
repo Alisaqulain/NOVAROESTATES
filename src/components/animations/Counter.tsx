@@ -85,25 +85,25 @@ export function SectionHeading({
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-      className={`mb-16 ${align === "center" ? "text-center mx-auto max-w-3xl" : "max-w-2xl"}`}
+      className={`mb-10 md:mb-16 ${align === "center" ? "text-center mx-auto max-w-3xl px-1" : "max-w-2xl"}`}
     >
       {subtitle && (
         <motion.p
           initial={{ opacity: 0, letterSpacing: "0.5em" }}
           animate={isInView ? { opacity: 1, letterSpacing: "0.3em" } : {}}
           transition={{ duration: 1, delay: 0.1 }}
-          className="mb-4 text-xs font-medium tracking-[0.3em] text-gold uppercase"
+          className="mb-3 text-[10px] font-medium tracking-[0.2em] text-gold uppercase sm:mb-4 sm:text-xs sm:tracking-[0.3em]"
         >
           {subtitle}
         </motion.p>
       )}
-      <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white leading-tight text-balance">
+      <h2 className="font-serif text-3xl text-white leading-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-6 text-lg text-soft-gray/70 leading-relaxed">{description}</p>
+        <p className="mt-4 text-base text-soft-gray/70 leading-relaxed sm:mt-6 sm:text-lg">{description}</p>
       )}
-      <div className={`mt-8 h-[1px] w-24 gold-gradient ${align === "center" ? "mx-auto" : ""}`} />
+      <div className={`mt-6 h-[1px] w-16 gold-gradient sm:mt-8 sm:w-24 ${align === "center" ? "mx-auto" : ""}`} />
     </motion.div>
   );
 }

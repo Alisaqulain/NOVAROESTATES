@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/brand";
 import Link from "next/link";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useBodyScrollLock } from "@/hooks/useMediaQuery";
 
 const navLinks = [
   {
@@ -29,6 +30,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+
+  useBodyScrollLock(mobileOpen);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -36,31 +40,33 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+  };
+
   return (
     <>
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, delay: 1.2, ease: [0.76, 0, 0.24, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "glass-strong py-3 shadow-lg"
-            : "bg-transparent py-5"
+        className={`fixed top-0 left-0 right-0 z-50 safe-top transition-all duration-500 ${
+          scrolled || mobileOpen
+            ? "glass-strong py-2.5 shadow-lg md:py-3"
+            : "bg-transparent py-3 md:py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
-          <Link href="/" className="relative z-10" data-cursor="pointer">
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="relative z-10 shrink-0" data-cursor="pointer" onClick={closeMobile}>
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
               <Image
                 src={BRAND.logo.src}
                 alt={BRAND.logo.alt}
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
                 priority
-                className="h-10 w-auto md:h-12"
+                className="h-9 w-auto max-w-[110px] rounded-md object-contain sm:h-10 sm:max-w-[130px] md:h-12 md:max-w-none"
               />
             </motion.div>
           </Link>
@@ -124,11 +130,12 @@ export default function Navbar() {
           </div>
 
           <button
-            className="relative z-10 lg:hidden text-white"
+            className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gold/20 text-white transition-colors hover:border-gold/40 lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </motion.header>
@@ -136,40 +143,110 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col bg-bg-dark/98 backdrop-blur-xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 lg:hidden"
           >
-            <div className="flex flex-1 flex-col justify-center gap-2 px-8 pt-24">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.label}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.08 }}
+            <div className="absolute inset-0 bg-bg-dark/95 backdrop-blur-xl" onClick={closeMobile} />
+
+            <motion.nav
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+              className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col bg-emerald-deep/98 safe-top safe-bottom"
+            >
+              <div className="flex items-center justify-between border-b border-gold/10 px-5 py-4">
+                <Image
+                  src={BRAND.logo.src}
+                  alt={BRAND.logo.alt}
+                  width={120}
+                  height={120}
+                  className="h-10 w-auto rounded-md object-contain"
+                />
+                <button
+                  onClick={closeMobile}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/20"
+                  aria-label="Close menu"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-4 font-serif text-3xl text-white transition-colors hover:text-gold"
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-5 py-6">
+                {navLinks.map((link, i) => (
+                  <motion.div
+                    key={link.label}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    className="border-b border-gold/5"
                   >
-                    {link.label}
-                  </Link>
-                </motion.div>
-              ))}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="mt-8"
-              >
-                <Button className="w-full" size="lg">
+                    {link.children ? (
+                      <>
+                        <button
+                          onClick={() =>
+                            setMobileExpanded(mobileExpanded === link.label ? null : link.label)
+                          }
+                          className="flex w-full items-center justify-between py-4 text-left font-serif text-xl text-white"
+                        >
+                          {link.label}
+                          <ChevronDown
+                            className={`h-4 w-4 text-gold transition-transform ${
+                              mobileExpanded === link.label ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {mobileExpanded === link.label && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="overflow-hidden pb-3 pl-2"
+                            >
+                              {link.children.map((child) => (
+                                <Link
+                                  key={child.label}
+                                  href={child.href}
+                                  onClick={closeMobile}
+                                  className="block py-2.5 text-sm text-soft-gray/60 transition-colors hover:text-gold"
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        onClick={closeMobile}
+                        className="block py-4 font-serif text-xl text-white transition-colors hover:text-gold"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="space-y-3 border-t border-gold/10 p-5">
+                <a
+                  href="tel:+919876543210"
+                  className="flex items-center justify-center gap-2 rounded-full border border-gold/30 py-3.5 text-sm text-gold"
+                >
+                  <Phone className="h-4 w-4" />
+                  +91 98765 43210
+                </a>
+                <Button className="w-full" size="lg" onClick={closeMobile}>
                   Schedule Visit
                 </Button>
-              </motion.div>
-            </div>
+              </div>
+            </motion.nav>
           </motion.div>
         )}
       </AnimatePresence>

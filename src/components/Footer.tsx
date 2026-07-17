@@ -45,25 +45,22 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-gold/10 bg-bg-dark pt-20 pb-8">
+    <footer className="relative border-t border-gold/10 bg-bg-dark pt-14 pb-4 safe-bottom sm:pt-20 sm:pb-8">
       <div className="section-divider absolute top-0 left-1/2 w-1/2 -translate-x-1/2" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
               <Image
                 src={BRAND.logo.src}
                 alt={BRAND.logo.alt}
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
-                className="h-14 w-auto"
+                className="h-12 w-auto max-w-[140px] rounded-md object-contain sm:h-14"
               />
             </motion.div>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-soft-gray/50">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-soft-gray/50 sm:mt-6">
               India&apos;s premier luxury real estate brand. Curating extraordinary
               properties for those who demand nothing less than perfection.
             </p>
@@ -72,19 +69,16 @@ export default function Footer() {
               <p className="text-xs tracking-wider text-gold uppercase mb-3">
                 Newsletter
               </p>
-              <div className="flex gap-2">
-                <Input
-                  type="email"
-                  placeholder="Your email"
-                  className="max-w-xs"
-                />
-                <Button size="icon" variant="default" data-cursor="pointer">
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Input type="email" placeholder="Your email" className="flex-1" />
+                <Button size="icon" variant="default" className="shrink-0 self-end sm:self-auto">
                   <Mail className="h-4 w-4" />
                 </Button>
               </div>
             </div>
           </div>
 
+        <div className="grid grid-cols-2 gap-8 sm:contents">
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
               <h4 className="font-serif text-lg text-white">{title}</h4>
@@ -105,10 +99,11 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        </div>
 
-        <div className="section-divider my-12" />
+        <div className="section-divider my-8 sm:my-12" />
 
-        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-5 sm:gap-6 md:flex-row">
           <p className="text-xs text-soft-gray/40">
             &copy; {new Date().getFullYear()} Novaro Estates. All rights reserved.
           </p>

@@ -19,17 +19,17 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32">
+    <section id="contact" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/30 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Get In Touch"
           title="Begin Your Journey"
           description="Schedule a private consultation with our luxury property specialists."
         />
 
-        <div ref={ref} className="grid gap-12 lg:grid-cols-2">
+        <div ref={ref} className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -114,7 +114,7 @@ export default function Contact() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
             onSubmit={handleSubmit}
-            className="glass-strong luxury-shadow rounded-3xl p-8 md:p-10"
+            className="glass-strong luxury-shadow rounded-2xl p-6 sm:rounded-3xl sm:p-8 md:p-10"
           >
             <h3 className="font-serif text-2xl text-white">Send a Message</h3>
             <p className="mt-2 text-sm text-soft-gray/60">

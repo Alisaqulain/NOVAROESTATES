@@ -40,7 +40,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCTA />
-      <div className="h-16 md:hidden" />
+      <div className="h-[72px] safe-bottom md:hidden" />
     </>
   );
 }

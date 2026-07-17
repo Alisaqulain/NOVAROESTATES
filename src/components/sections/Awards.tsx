@@ -11,8 +11,8 @@ export default function AwardsSection() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="awards" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="awards" className="section-padding relative">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Recognition"
           title="Awards & Achievements"

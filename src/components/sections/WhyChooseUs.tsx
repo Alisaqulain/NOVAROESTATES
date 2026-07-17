@@ -28,10 +28,10 @@ export default function WhyChooseUs() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="why-us" className="relative py-24 md:py-32">
+    <section id="why-us" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-b from-emerald-deep/30 via-transparent to-emerald-deep/30" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="The Novaro Difference"
           title="Why Choose Us"
@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
                   ease: [0.76, 0, 0.24, 1],
                 }}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group glass luxury-shadow hover:luxury-shadow-hover rounded-3xl p-8 transition-all duration-500"
+                className="group glass luxury-shadow hover:luxury-shadow-hover rounded-2xl p-6 transition-all duration-500 sm:rounded-3xl sm:p-8"
               >
                 <motion.div
                   whileHover={{ rotate: 10, scale: 1.1 }}

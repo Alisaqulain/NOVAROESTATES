@@ -13,9 +13,9 @@ export default function About() {
   const timelineInView = useInView(timelineRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+    <section id="about" className="section-padding relative overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, x: -50 }}
@@ -23,7 +23,7 @@ export default function About() {
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
             className="relative"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl">
               <Image
                 src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80"
                 alt="Luxury interior"
@@ -33,8 +33,8 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/60 to-transparent" />
             </div>
-            <div className="absolute -bottom-6 -right-6 glass-strong luxury-shadow rounded-2xl p-6 md:p-8">
-              <p className="font-serif text-4xl text-gold">
+            <div className="absolute -bottom-4 right-2 glass-strong luxury-shadow rounded-xl p-4 sm:-bottom-6 sm:right-0 sm:rounded-2xl sm:p-6 md:p-8">
+              <p className="font-serif text-2xl text-gold sm:text-4xl">
                 <Counter end={20} suffix="+" />
               </p>
               <p className="mt-1 text-sm text-soft-gray/60">Years of Excellence</p>
@@ -98,33 +98,33 @@ export default function About() {
           </div>
         </div>
 
-        <div ref={timelineRef} className="mt-32">
+        <div ref={timelineRef} className="mt-16 sm:mt-24 md:mt-32">
           <SectionHeading
             subtitle="Our Journey"
             title="Two Decades of Excellence"
           />
 
-          <div className="relative">
-            <div className="absolute left-1/2 top-0 bottom-0 hidden w-[1px] -translate-x-1/2 bg-gradient-to-b from-gold/40 via-gold/20 to-transparent md:block" />
+          <div className="relative pl-6 sm:pl-8">
+            <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-gold/40 via-gold/20 to-transparent md:left-1/2 md:-translate-x-1/2" />
 
-            <div className="space-y-12">
+            <div className="space-y-8 sm:space-y-12">
               {timeline.map((item, i) => (
                 <motion.div
                   key={item.year}
                   initial={{ opacity: 0, y: 30 }}
                   animate={timelineInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: i * 0.15, duration: 0.6 }}
-                  className={`flex flex-col gap-4 md:flex-row md:items-center ${
+                  className={`relative flex flex-col gap-2 md:flex-row md:items-center ${
                     i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   }`}
                 >
                   <div className={`flex-1 ${i % 2 === 0 ? "md:text-right md:pr-12" : "md:text-left md:pl-12"}`}>
-                    <span className="text-sm tracking-wider text-gold">{item.year}</span>
-                    <h3 className="mt-1 font-serif text-xl text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm text-soft-gray/60">{item.description}</p>
+                    <span className="text-xs tracking-wider text-gold sm:text-sm">{item.year}</span>
+                    <h3 className="mt-1 font-serif text-lg text-white sm:text-xl">{item.title}</h3>
+                    <p className="mt-1.5 text-xs text-soft-gray/60 sm:mt-2 sm:text-sm">{item.description}</p>
                   </div>
-                  <div className="relative z-10 mx-auto hidden h-4 w-4 rounded-full border-2 border-gold bg-bg-dark md:block" />
-                  <div className="flex-1" />
+                  <div className="absolute -left-[25px] top-1 z-10 h-3 w-3 rounded-full border-2 border-gold bg-bg-dark md:relative md:left-auto md:mx-auto md:h-4 md:w-4" />
+                  <div className="hidden flex-1 md:block" />
                 </motion.div>
               ))}
             </div>

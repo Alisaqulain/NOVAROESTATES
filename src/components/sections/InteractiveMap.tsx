@@ -12,8 +12,8 @@ export default function InteractiveMap() {
   const [activeLocation, setActiveLocation] = useState<number | null>(null);
 
   return (
-    <section id="map" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="map" className="section-padding relative">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Prime Locations"
           title="Explore Our Portfolio Map"
@@ -25,7 +25,7 @@ export default function InteractiveMap() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="relative aspect-[16/9] overflow-hidden rounded-3xl glass-strong luxury-shadow md:aspect-[21/9]"
+          className="relative aspect-[4/3] overflow-hidden rounded-2xl glass-strong luxury-shadow sm:aspect-[16/9] sm:rounded-3xl md:aspect-[21/9]"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30"

@@ -17,10 +17,10 @@ export default function Testimonials() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="testimonials" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-deep/20 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Client Stories"
           title="What Our Clients Say"

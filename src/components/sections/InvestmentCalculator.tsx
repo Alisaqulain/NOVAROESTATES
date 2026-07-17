@@ -58,10 +58,10 @@ export default function InvestmentCalculator() {
     `₹${(amount / 10000000).toFixed(2)} Cr`;
 
   return (
-    <section id="calculator" className="relative py-24 md:py-32">
+    <section id="calculator" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-b from-emerald-deep/20 via-transparent to-emerald-deep/20" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Smart Investment"
           title="Investment Calculator"
@@ -73,30 +73,30 @@ export default function InvestmentCalculator() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="glass-strong luxury-shadow mx-auto max-w-4xl rounded-3xl overflow-hidden"
+          className="glass-strong luxury-shadow mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl"
         >
           <div className="flex border-b border-gold/10">
             {[
-              { id: "roi" as Tab, label: "ROI Calculator", icon: TrendingUp },
-              { id: "mortgage" as Tab, label: "Mortgage Calculator", icon: Home },
+              { id: "roi" as Tab, label: "ROI Calculator", shortLabel: "ROI", icon: TrendingUp },
+              { id: "mortgage" as Tab, label: "Mortgage Calculator", shortLabel: "Mortgage", icon: Home },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex flex-1 items-center justify-center gap-2 py-5 text-sm transition-all ${
+                className={`flex flex-1 items-center justify-center gap-1.5 py-4 text-xs transition-all sm:gap-2 sm:py-5 sm:text-sm ${
                   activeTab === tab.id
                     ? "bg-gold/10 text-gold border-b-2 border-gold"
                     : "text-soft-gray/60 hover:text-white hover:bg-white/5"
                 }`}
-                data-cursor="pointer"
               >
-                <tab.icon className="h-4 w-4" />
-                {tab.label}
+                <tab.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             ))}
           </div>
 
-          <div className="p-6 md:p-10">
+          <div className="p-5 sm:p-6 md:p-10">
             {activeTab === "roi" ? (
               <div className="grid gap-8 md:grid-cols-2">
                 <div className="space-y-5">
@@ -159,7 +159,7 @@ export default function InvestmentCalculator() {
                     <p className="text-xs tracking-wider text-soft-gray/50 uppercase">
                       Total Return
                     </p>
-                    <p className="mt-2 font-serif text-4xl text-gold">
+                    <p className="mt-2 font-serif text-3xl text-gold sm:text-4xl">
                       {formatCr(roi.totalReturn)}
                     </p>
                     <p className="mt-2 text-lg text-white">
@@ -258,7 +258,7 @@ export default function InvestmentCalculator() {
                     <p className="text-xs tracking-wider text-soft-gray/50 uppercase">
                       Monthly EMI
                     </p>
-                    <p className="mt-2 font-serif text-4xl text-gold">
+                    <p className="mt-2 font-serif text-3xl text-gold sm:text-4xl">
                       ₹{Math.round(mortgage.emi).toLocaleString("en-IN")}
                     </p>
                     <div className="mt-6 space-y-2 text-left text-sm">

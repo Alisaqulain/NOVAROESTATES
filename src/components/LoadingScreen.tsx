@@ -76,7 +76,7 @@ export default function LoadingScreen() {
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
                 priority
-                className="h-24 w-auto md:h-32"
+                className="h-20 w-auto md:h-32"
               />
             </motion.div>
 
