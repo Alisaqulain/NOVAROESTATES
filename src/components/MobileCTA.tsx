@@ -2,13 +2,14 @@
 
 import { Phone, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { CONTACT } from "@/lib/contact";
 
 export default function MobileCTA() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gold/15 bg-bg-dark/95 shadow-[0_-8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl safe-bottom md:hidden">
       <div className="flex gap-2.5 p-3">
         <a
-          href="tel:+919876543210"
+          href={`tel:${CONTACT.phone}`}
           className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gold py-3.5 text-sm font-semibold text-emerald-deep active:scale-[0.98] transition-transform"
         >
           <Phone className="h-4 w-4" />

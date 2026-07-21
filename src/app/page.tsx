@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="noise-overlay relative">
+      <main className="relative">
         <Hero />
         <PropertySearch />
         <FeaturedProperties />

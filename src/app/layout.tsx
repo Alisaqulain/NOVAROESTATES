@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import ClientProviders from "@/components/providers/ClientProviders";
+import { CONTACT } from "@/lib/contact";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -16,23 +18,23 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Novaro Estates | Luxury Real Estate India",
+  title: "Shriram Sahaana | Premium Apartments in Bangalore",
   description:
-    "Discover India's most exclusive luxury properties. Novaro Estates curates extraordinary villas, penthouses, and commercial spaces for discerning clients.",
+    "Explore E703 Shriram Sahaana at Nagenahalli Gate, Doddaballapur Road, Bangalore. Premium apartments with clubhouse, pool, and sports amenities.",
   keywords: [
-    "luxury real estate",
-    "premium properties",
-    "Mumbai villas",
-    "penthouses India",
-    "Novaro Estates",
+    "Shriram Sahaana",
+    "Bangalore apartments",
+    "Doddaballapur Road",
+    "Nagenahalli Gate",
+    "premium homes Bangalore",
   ],
   openGraph: {
-    title: "Novaro Estates | Luxury Real Estate India",
+    title: "Shriram Sahaana | Premium Apartments in Bangalore",
     description:
-      "Discover India's most exclusive luxury properties curated for those who demand perfection.",
+      "Premium ready-to-move apartment at E703 Shriram Sahaana with clubhouse, pool, and sports amenities.",
     type: "website",
     locale: "en_IN",
-    siteName: "Novaro Estates",
+    siteName: BRAND.name,
   },
   robots: {
     index: true,
@@ -51,20 +53,19 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  name: "Novaro Estates",
+  name: BRAND.name,
   description:
-    "India's premier luxury real estate brand specializing in villas, penthouses, and commercial properties.",
-  url: "https://novaroestates.com",
-  telephone: "+91-9876543210",
-  email: "concierge@novaroestates.com",
+    "Premium residential apartments at Shriram Sahaana, Nagenahalli Gate, Doddaballapur Road, Bangalore.",
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Novaro House, Altamount Road",
-    addressLocality: "Mumbai",
-    postalCode: "400026",
+    streetAddress: CONTACT.address,
+    addressLocality: CONTACT.city,
+    postalCode: CONTACT.postalCode,
     addressCountry: "IN",
   },
-  priceRange: "₹₹₹₹",
+  priceRange: "₹₹₹",
 };
 
 export default function RootLayout({

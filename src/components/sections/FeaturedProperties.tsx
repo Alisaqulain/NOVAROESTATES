@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
 import { Heart, MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from "lucide-react";
 import { properties } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
@@ -11,36 +10,25 @@ import { Button } from "@/components/ui/button";
 
 function PropertyCard({
   property,
-  index,
-  isInView,
   wishlist,
   onToggleWishlist,
   className = "",
 }: {
   property: (typeof properties)[0];
-  index: number;
-  isInView: boolean;
   wishlist: number[];
   onToggleWishlist: (id: number) => void;
   className?: string;
 }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.1,
-        ease: [0.76, 0, 0.24, 1],
-      }}
-      className={`group luxury-shadow hover:luxury-shadow-hover relative shrink-0 overflow-hidden rounded-2xl bg-bg-card transition-all duration-500 sm:rounded-3xl ${className}`}
+    <article
+      className={`group relative shrink-0 overflow-hidden rounded-2xl bg-bg-card luxury-shadow sm:rounded-3xl ${className}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
         <Image
           src={property.image}
           alt={property.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 85vw, 50vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-transparent opacity-80" />
@@ -51,8 +39,7 @@ function PropertyCard({
           </span>
         </div>
 
-        <motion.button
-          whileTap={{ scale: 0.9 }}
+        <button
           onClick={() => onToggleWishlist(property.id)}
           className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full glass sm:top-4 sm:right-4"
           aria-label="Add to wishlist"
@@ -62,7 +49,7 @@ function PropertyCard({
               wishlist.includes(property.id) ? "fill-gold text-gold" : "text-white"
             }`}
           />
-        </motion.button>
+        </button>
 
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
           <p className="font-serif text-2xl text-gold sm:text-3xl">
@@ -116,13 +103,11 @@ function PropertyCard({
           <ArrowUpRight className="h-4 w-4" />
         </Button>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export default function FeaturedProperties() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [wishlist, setWishlist] = useState<number[]>([]);
 
   const toggleWishlist = (id: number) => {
@@ -142,14 +127,11 @@ export default function FeaturedProperties() {
           description="Handpicked residences that define the pinnacle of luxury living."
         />
 
-        {/* Mobile: horizontal swipe */}
-        <div ref={ref} className="mobile-scroll-x -mx-4 px-4 md:hidden">
-          {properties.map((property, i) => (
+        <div className="mobile-scroll-x -mx-4 px-4 md:hidden">
+          {properties.map((property) => (
             <PropertyCard
               key={property.id}
               property={property}
-              index={i}
-              isInView={isInView}
               wishlist={wishlist}
               onToggleWishlist={toggleWishlist}
               className="w-[88vw] max-w-[360px]"
@@ -157,14 +139,11 @@ export default function FeaturedProperties() {
           ))}
         </div>
 
-        {/* Desktop: grid */}
         <div className="hidden gap-8 md:grid md:grid-cols-2">
-          {properties.map((property, i) => (
+          {properties.map((property) => (
             <PropertyCard
               key={property.id}
               property={property}
-              index={i}
-              isInView={isInView}
               wishlist={wishlist}
               onToggleWishlist={toggleWishlist}
             />

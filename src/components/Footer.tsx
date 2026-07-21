@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { BRAND } from "@/lib/brand";
+import { CONTACT } from "@/lib/contact";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Share2,
   Globe,
@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
+            <div>
               <Image
                 src={BRAND.logo.src}
                 alt={BRAND.logo.alt}
@@ -59,11 +59,25 @@ export default function Footer() {
                 height={BRAND.logo.height}
                 className="h-12 w-auto max-w-[140px] rounded-md object-contain sm:h-14"
               />
-            </motion.div>
+            </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-soft-gray/50 sm:mt-6">
-              India&apos;s premier luxury real estate brand. Curating extraordinary
-              properties for those who demand nothing less than perfection.
+              {BRAND.name} — premium apartments at Nagenahalli Gate, Doddaballapur
+              Road, Bangalore. E703 available for viewing and immediate move-in.
             </p>
+
+            <div className="mt-6 space-y-2 text-sm text-soft-gray/50">
+              <p>{CONTACT.address}</p>
+              <p>
+                <a href={`tel:${CONTACT.phone}`} className="hover:text-gold transition-colors">
+                  {CONTACT.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-gold transition-colors">
+                  {CONTACT.email}
+                </a>
+              </p>
+            </div>
 
             <div className="mt-8">
               <p className="text-xs tracking-wider text-gold uppercase mb-3">
@@ -105,21 +119,19 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-5 sm:gap-6 md:flex-row">
           <p className="text-xs text-soft-gray/40">
-            &copy; {new Date().getFullYear()} Novaro Estates. All rights reserved.
+            &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">
             {socialLinks.map((social) => (
-              <motion.a
+              <a
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                whileHover={{ y: -3, scale: 1.1 }}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/15 text-soft-gray/50 transition-colors hover:border-gold/40 hover:text-gold"
-                data-cursor="pointer"
               >
                 <social.icon className="h-4 w-4" />
-              </motion.a>
+              </a>
             ))}
           </div>
 

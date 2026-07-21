@@ -1,66 +1,52 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { Play, Maximize2 } from "lucide-react";
+import { galleryImages } from "@/lib/data";
 import { SectionHeading } from "@/components/animations/Counter";
+import { BRAND } from "@/lib/brand";
 
 export default function VirtualTour() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const featured = galleryImages[0];
 
   return (
-    <section id="virtual-tour" className="section-padding relative">
+    <section id="gallery" className="section-padding relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          subtitle="Experience Luxury"
-          title="Virtual Property Tour"
-          description="Step inside our flagship properties from anywhere in the world."
+          subtitle="Project Gallery"
+          title={`Life at ${BRAND.name}`}
+          description="Real photos of the entrance, clubhouse, pool, sports areas, and home interiors."
         />
 
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8 }}
-          className="group relative aspect-video overflow-hidden rounded-3xl luxury-shadow"
-        >
+        <div className="group relative aspect-video overflow-hidden rounded-3xl luxury-shadow">
           <Image
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=80"
-            alt="Virtual tour preview"
+            src={featured.src}
+            alt={featured.alt}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover"
             sizes="100vw"
+            priority
           />
-          <div className="absolute inset-0 bg-bg-dark/40 transition-colors group-hover:bg-bg-dark/30" />
+          <div className="absolute inset-0 bg-bg-dark/20" />
 
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex h-20 w-20 items-center justify-center rounded-full glass-strong gold-glow"
-              data-cursor="pointer"
-              aria-label="Play virtual tour"
-            >
-              <Play className="h-8 w-8 fill-gold text-gold ml-1" />
-            </motion.button>
+          <div className="absolute bottom-6 left-6 right-6">
+            <p className="text-xs tracking-wider text-gold uppercase">Featured View</p>
+            <h3 className="font-serif text-2xl text-white">{BRAND.name}</h3>
           </div>
+        </div>
 
-          <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-            <div>
-              <p className="text-xs tracking-wider text-gold uppercase">360° Tour</p>
-              <h3 className="font-serif text-2xl text-white">Novaro Residences</h3>
+        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {galleryImages.slice(1).map((image) => (
+            <div key={image.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 50vw, 25vw"
+              />
             </div>
-            <button
-              className="flex h-10 w-10 items-center justify-center rounded-full glass"
-              data-cursor="pointer"
-              aria-label="Fullscreen"
-            >
-              <Maximize2 className="h-4 w-4 text-white" />
-            </button>
-          </div>
-        </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

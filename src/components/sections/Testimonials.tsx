@@ -1,10 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import { Pagination } from "swiper/modules";
 import { Star, Quote } from "lucide-react";
 import { testimonials } from "@/lib/data";
 import { SectionHeading } from "@/components/animations/Counter";
@@ -13,9 +11,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 export default function Testimonials() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
     <section id="testimonials" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-deep/20 to-transparent" />
@@ -24,21 +19,14 @@ export default function Testimonials() {
         <SectionHeading
           subtitle="Client Stories"
           title="What Our Clients Say"
-          description="Trusted by India's most discerning property buyers and investors."
+          description="Trusted by homebuyers and investors across Bangalore."
         />
 
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8 }}
-        >
-          <Swiper
-            modules={[Pagination, Autoplay]}
+        <Swiper
+            modules={[Pagination]}
             spaceBetween={24}
             slidesPerView={1}
             pagination={{ clickable: true }}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
             breakpoints={{
               768: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
@@ -75,7 +63,6 @@ export default function Testimonials() {
               </SwiperSlide>
             ))}
           </Swiper>
-        </motion.div>
       </div>
     </section>
   );
