@@ -20,18 +20,18 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Shriram Sahaana | Premium Apartments in Bangalore",
   description:
-    "Explore E703 Shriram Sahaana at Nagenahalli Gate, Doddaballapur Road, Bangalore. Premium apartments with clubhouse, pool, and sports amenities.",
+    "Explore Shriram Sahaana at Jala Hobli, Bengaluru North, Karnataka. Premium 3 BHK and 4 BHK apartments with clubhouse, pool, and sports amenities.",
   keywords: [
     "Shriram Sahaana",
-    "Bangalore apartments",
-    "Doddaballapur Road",
-    "Nagenahalli Gate",
+    "Karnataka apartments",
+    "Jala Hobli Bengaluru",
+    "Bagalur Village",
     "premium homes Bangalore",
   ],
   openGraph: {
-    title: "Shriram Sahaana | Premium Apartments in Bangalore",
+    title: "Shriram Sahaana | Premium Apartments in Karnataka",
     description:
-      "Premium ready-to-move apartment at E703 Shriram Sahaana with clubhouse, pool, and sports amenities.",
+      "Premium 3 BHK and 4 BHK apartments at Shriram Sahaana, Jala Hobli, Karnataka.",
     type: "website",
     locale: "en_IN",
     siteName: BRAND.name,
@@ -55,7 +55,7 @@ const jsonLd = {
   "@type": "RealEstateAgent",
   name: BRAND.name,
   description:
-    "Premium residential apartments at Shriram Sahaana, Nagenahalli Gate, Doddaballapur Road, Bangalore.",
+    "Premium residential apartments at Shriram Sahaana, Jala Hobli, Bengaluru North, Karnataka.",
   telephone: CONTACT.phone,
   email: CONTACT.email,
   address: {

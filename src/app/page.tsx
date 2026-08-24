@@ -12,8 +12,6 @@ const PropertyCategories = dynamic(() => import("@/components/sections/PropertyC
 const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects"));
 const InteractiveMap = dynamic(() => import("@/components/sections/InteractiveMap"));
 const VirtualTour = dynamic(() => import("@/components/sections/VirtualTour"));
-const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
-const AwardsSection = dynamic(() => import("@/components/sections/Awards"));
 const InvestmentCalculator = dynamic(() => import("@/components/sections/InvestmentCalculator"));
 const FAQ = dynamic(() => import("@/components/sections/FAQ"));
 const Contact = dynamic(() => import("@/components/sections/Contact"));
@@ -32,8 +30,6 @@ export default function Home() {
         <FeaturedProjects />
         <InteractiveMap />
         <VirtualTour />
-        <Testimonials />
-        <AwardsSection />
         <InvestmentCalculator />
         <FAQ />
         <Contact />

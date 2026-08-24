@@ -15,7 +15,7 @@ export default function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl">
               <Image
                 src={PROJECT_IMAGES.bedroom}
-                alt="E703 Shriram Sahaana bedroom interior"
+                alt="Shriram Sahaana bedroom interior"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -24,28 +24,28 @@ export default function About() {
             </div>
             <div className="absolute -bottom-4 right-2 glass-strong luxury-shadow rounded-xl p-4 sm:-bottom-6 sm:right-0 sm:rounded-2xl sm:p-6 md:p-8">
               <p className="font-serif text-2xl text-gold sm:text-4xl">
-                <Counter end={1450} suffix="+" />
+                <Counter end={2168} suffix="+" />
               </p>
-              <p className="mt-1 text-sm text-soft-gray/60">Sq.ft. Living Space</p>
+              <p className="mt-1 text-sm text-soft-gray/60">Sq.ft. (4 BHK)</p>
             </div>
           </div>
 
           <div>
             <SectionHeading
               subtitle="About the Project"
-              title="Premium Community Living in North Bangalore"
-              description={`${BRAND.name} at Nagenahalli Gate offers a secure gated community with modern apartments, clubhouse, pool, and sports amenities on Doddaballapur Road.`}
+              title="Premium Community Living in North Bengaluru"
+              description={`${BRAND.name} at Jala Hobli offers a secure gated community with 3 BHK and 4 BHK apartments, clubhouse, pool, and sports amenities in Karnataka.`}
               align="left"
             />
 
             <div className="glass rounded-2xl p-6 md:p-8">
               <p className="mb-3 text-sm tracking-wider text-gold uppercase">
-                E703 Available Now
+                {BRAND.name}
               </p>
               <p className="font-serif text-lg italic leading-relaxed text-soft-gray/80">
                 &ldquo;Experience thoughtfully designed interiors, balcony views, and
-                access to premium amenities in a well-connected North Bangalore
-                location.&rdquo;
+                access to premium amenities at our Jala Hobli, Bengaluru North
+                address.&rdquo;
               </p>
               <div className="mt-4 flex items-center gap-3">
                 <div className="relative h-10 w-10 overflow-hidden rounded-full">
@@ -57,8 +57,8 @@ export default function About() {
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white">E703 Shriram Sahaana</p>
-                  <p className="text-xs text-soft-gray/50">Ready to Move</p>
+                  <p className="text-sm font-medium text-white">{BRAND.name}</p>
+                  <p className="text-xs text-soft-gray/50">Under Construction</p>
                 </div>
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function About() {
             <div className="space-y-8 sm:space-y-12">
               {timeline.map((item, i) => (
                 <div
-                  key={item.year}
+                  key={item.id}
                   className={`relative flex flex-col gap-2 md:flex-row md:items-center ${
                     i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   }`}

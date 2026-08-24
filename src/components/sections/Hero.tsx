@@ -10,9 +10,9 @@ import { PROJECT_IMAGES } from "@/lib/images";
 import { BRAND } from "@/lib/brand";
 
 const heroStats = [
-  { value: 1450, suffix: "+", label: "Sq.ft." },
-  { value: 12, suffix: "+", label: "Amenities" },
-  { value: 3, suffix: "", label: "BHK" },
+  { value: 3, suffix: "", label: "Layouts" },
+  { value: 25, suffix: "+", label: "Amenities" },
+  { value: 4, suffix: "", label: "BHK Max" },
 ];
 
 export default function Hero() {
@@ -50,17 +50,17 @@ export default function Hero() {
             Welcome to{" "}
             <span className="gold-text italic">{BRAND.name}</span>
             <br />
-            Bangalore
+            Karnataka
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-soft-gray/70 sm:mt-8 sm:text-lg md:text-xl">
-            Premium ready-to-move apartment at E703 with clubhouse, pool, sports
-            courts, and landscaped community living on Doddaballapur Road.
+            Premium under-construction apartments with 3 BHK and 4 BHK layouts,
+            clubhouse, pool, and sports amenities at Jala Hobli, Bengaluru North.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Button size="lg" className="w-full sm:w-auto" asChild>
-              <Link href="#properties">View Property</Link>
+              <Link href="#properties">View Layouts</Link>
             </Button>
             <Button variant="glass" size="lg" className="w-full sm:w-auto" asChild>
               <Link href="#gallery">See Gallery</Link>

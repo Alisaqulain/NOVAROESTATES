@@ -18,21 +18,19 @@ import { Button } from "@/components/ui/button";
 const footerLinks = {
   Properties: [
     { label: "Featured Listings", href: "#properties" },
-    { label: "Villas", href: "#categories" },
-    { label: "Penthouses", href: "#categories" },
-    { label: "Commercial", href: "#categories" },
+    { label: "3 BHK Layouts", href: "#properties" },
+    { label: "4 BHK Layout", href: "#properties" },
+    { label: "Amenities", href: "#categories" },
   ],
   Company: [
     { label: "About Us", href: "#about" },
     { label: "Our Projects", href: "#projects" },
-    { label: "Awards", href: "#awards" },
-    { label: "Careers", href: "#" },
   ],
   Resources: [
     { label: "Investment Calculator", href: "#calculator" },
-    { label: "Market Insights", href: "#" },
     { label: "FAQ", href: "#faq" },
-    { label: "Blog", href: "#" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Contact", href: "#contact" },
   ],
 };
 
@@ -57,30 +55,30 @@ export default function Footer() {
                 alt={BRAND.logo.alt}
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
-                className="h-12 w-auto max-w-[140px] rounded-md object-contain sm:h-14"
+                className="h-16 w-auto max-w-[200px] rounded-md object-contain sm:h-20 sm:max-w-[260px]"
               />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-soft-gray/50 sm:mt-6">
-              {BRAND.name} — premium apartments at Nagenahalli Gate, Doddaballapur
-              Road, Bangalore. E703 available for viewing and immediate move-in.
+              {BRAND.name} — premium apartments at Jala Hobli, Bengaluru North,
+              Karnataka. Choose from 3 BHK and 4 BHK layouts.
             </p>
 
             <div className="mt-6 space-y-2 text-sm text-soft-gray/50">
               <p>{CONTACT.address}</p>
               <p>
-                <a href={`tel:${CONTACT.phone}`} className="hover:text-gold transition-colors">
+                <a href={`tel:${CONTACT.phone}`} className="transition-colors hover:text-gold">
                   {CONTACT.phoneDisplay}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${CONTACT.email}`} className="hover:text-gold transition-colors">
+                <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-gold">
                   {CONTACT.email}
                 </a>
               </p>
             </div>
 
             <div className="mt-8">
-              <p className="text-xs tracking-wider text-gold uppercase mb-3">
+              <p className="mb-3 text-xs tracking-wider text-gold uppercase">
                 Newsletter
               </p>
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -92,34 +90,33 @@ export default function Footer() {
             </div>
           </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:contents">
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="font-serif text-lg text-white">{title}</h4>
-              <ul className="mt-4 space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center gap-1 text-sm text-soft-gray/50 transition-colors hover:text-gold"
-                      data-cursor="pointer"
-                    >
-                      {link.label}
-                      <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:opacity-100" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+          <div className="grid grid-cols-2 gap-8 sm:contents">
+            {Object.entries(footerLinks).map(([title, links]) => (
+              <div key={title}>
+                <h4 className="font-serif text-lg text-white">{title}</h4>
+                <ul className="mt-4 space-y-3">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group flex items-center gap-1 text-sm text-soft-gray/50 transition-colors hover:text-gold"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:opacity-100" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="section-divider my-8 sm:my-12" />
 
         <div className="flex flex-col items-center justify-between gap-5 sm:gap-6 md:flex-row">
           <p className="text-xs text-soft-gray/40">
-            &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {BRAND.company}. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">
@@ -136,10 +133,10 @@ export default function Footer() {
           </div>
 
           <div className="flex gap-6 text-xs text-soft-gray/40">
-            <Link href="#" className="hover:text-gold transition-colors" data-cursor="pointer">
+            <Link href="#" className="transition-colors hover:text-gold">
               Privacy Policy
             </Link>
-            <Link href="#" className="hover:text-gold transition-colors" data-cursor="pointer">
+            <Link href="#" className="transition-colors hover:text-gold">
               Terms of Service
             </Link>
           </div>

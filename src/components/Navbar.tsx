@@ -14,10 +14,9 @@ const navLinks = [
     label: "Properties",
     href: "#properties",
     children: [
-      { label: "Featured Listings", href: "#properties" },
-      { label: "Villas", href: "#categories" },
-      { label: "Penthouses", href: "#categories" },
-      { label: "Commercial", href: "#categories" },
+      { label: "3 BHK Layouts", href: "#properties" },
+      { label: "4 BHK Layout", href: "#properties" },
+      { label: "Amenities", href: "#categories" },
     ],
   },
   { label: "Projects", href: "#projects" },
@@ -62,7 +61,7 @@ export default function Navbar() {
               width={BRAND.logo.width}
               height={BRAND.logo.height}
               priority
-              className="h-9 w-auto max-w-[110px] rounded-md object-contain sm:h-10 sm:max-w-[130px] md:h-12 md:max-w-none"
+              className="h-14 w-auto max-w-[160px] rounded-md object-contain sm:h-16 sm:max-w-[190px] md:h-[4.5rem] md:max-w-[240px]"
             />
           </Link>
 
@@ -135,7 +134,7 @@ export default function Navbar() {
                 alt={BRAND.logo.alt}
                 width={120}
                 height={120}
-                className="h-10 w-auto rounded-md object-contain"
+                className="h-12 w-auto rounded-md object-contain"
               />
               <button
                 onClick={closeMobile}

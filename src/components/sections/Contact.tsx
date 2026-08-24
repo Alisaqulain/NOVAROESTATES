@@ -5,7 +5,7 @@ import { MapPin, Phone, Mail, MessageCircle, Send, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/animations/Counter";
-import { CONTACT } from "@/lib/contact";
+import { CONTACT, INQUIRY_STATES } from "@/lib/contact";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -24,7 +24,7 @@ export default function Contact() {
         <SectionHeading
           subtitle="Get In Touch"
           title="Visit Shriram Sahaana"
-          description="Schedule a site visit or enquire about E703 at Shriram Sahaana, Bangalore."
+          description="Schedule a site visit or enquire about 3 BHK and 4 BHK layouts at Shriram Sahaana, Karnataka."
         />
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -132,13 +132,40 @@ export default function Contact() {
                 </label>
                 <Input type="tel" placeholder={CONTACT.phoneDisplay} />
               </div>
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
+                    State
+                  </label>
+                  <select
+                    required
+                    defaultValue=""
+                    className="flex h-11 w-full rounded-xl border border-gold/15 bg-white/5 px-4 text-sm text-white focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20"
+                  >
+                    <option value="" disabled className="bg-bg-dark">
+                      Select state
+                    </option>
+                    {INQUIRY_STATES.map((state) => (
+                      <option key={state} value={state} className="bg-bg-dark">
+                        {state}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
+                    City / Place
+                  </label>
+                  <Input placeholder="Where are you enquiring from?" required />
+                </div>
+              </div>
               <div>
                 <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
                   Message
                 </label>
                 <textarea
                   className="flex min-h-[120px] w-full resize-none rounded-xl border border-gold/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-soft-gray/40 transition-colors focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20"
-                  placeholder="Tell us about your visit or enquiry for E703 Shriram Sahaana..."
+                  placeholder="Tell us about your enquiry for Shriram Sahaana..."
                   required
                 />
               </div>

@@ -12,8 +12,8 @@ export default function VirtualTour() {
     <section id="gallery" className="section-padding relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          subtitle="Project Gallery"
-          title={`Life at ${BRAND.name}`}
+          subtitle="Property Name"
+          title={BRAND.propertyName}
           description="Real photos of the entrance, clubhouse, pool, sports areas, and home interiors."
         />
 
@@ -30,7 +30,7 @@ export default function VirtualTour() {
 
           <div className="absolute bottom-6 left-6 right-6">
             <p className="text-xs tracking-wider text-gold uppercase">Featured View</p>
-            <h3 className="font-serif text-2xl text-white">{BRAND.name}</h3>
+            <h3 className="font-serif text-2xl text-white">{BRAND.propertyName}</h3>
           </div>
         </div>
 

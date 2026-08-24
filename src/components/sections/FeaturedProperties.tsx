@@ -2,26 +2,22 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Heart, MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from "lucide-react";
+import { MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from "lucide-react";
 import { properties } from "@/lib/data";
-import { formatPrice } from "@/lib/utils";
 import { SectionHeading } from "@/components/animations/Counter";
 import { Button } from "@/components/ui/button";
+import { BRAND } from "@/lib/brand";
 
-function PropertyCard({
+function LayoutCard({
   property,
-  wishlist,
-  onToggleWishlist,
   className = "",
 }: {
   property: (typeof properties)[0];
-  wishlist: number[];
-  onToggleWishlist: (id: number) => void;
   className?: string;
 }) {
   return (
     <article
-      className={`group relative shrink-0 overflow-hidden rounded-2xl bg-bg-card luxury-shadow sm:rounded-3xl ${className}`}
+      className={`group relative overflow-hidden rounded-2xl bg-bg-card luxury-shadow sm:rounded-3xl ${className}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
         <Image
@@ -29,7 +25,7 @@ function PropertyCard({
           alt={property.title}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(max-width: 768px) 85vw, 50vw"
+          sizes="(max-width: 768px) 85vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-transparent opacity-80" />
 
@@ -39,21 +35,9 @@ function PropertyCard({
           </span>
         </div>
 
-        <button
-          onClick={() => onToggleWishlist(property.id)}
-          className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full glass sm:top-4 sm:right-4"
-          aria-label="Add to wishlist"
-        >
-          <Heart
-            className={`h-4 w-4 transition-colors ${
-              wishlist.includes(property.id) ? "fill-gold text-gold" : "text-white"
-            }`}
-          />
-        </button>
-
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
           <p className="font-serif text-2xl text-gold sm:text-3xl">
-            {formatPrice(property.price)}
+            {property.sqft.toLocaleString()} sq.ft
           </p>
         </div>
       </div>
@@ -68,12 +52,10 @@ function PropertyCard({
         </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-soft-gray/50 sm:mt-4 sm:gap-6 sm:text-sm">
-          {property.beds > 0 && (
-            <span className="flex items-center gap-1.5">
-              <BedDouble className="h-3.5 w-3.5 text-gold/50" />
-              {property.beds} Beds
-            </span>
-          )}
+          <span className="flex items-center gap-1.5">
+            <BedDouble className="h-3.5 w-3.5 text-gold/50" />
+            {property.beds} Beds
+          </span>
           <span className="flex items-center gap-1.5">
             <Bath className="h-3.5 w-3.5 text-gold/50" />
             {property.baths} Baths
@@ -84,7 +66,7 @@ function PropertyCard({
           </span>
         </div>
 
-        <div className="mt-3 hidden flex-wrap gap-2 sm:mt-4 sm:flex">
+        <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
           {property.features.map((feature) => (
             <span
               key={feature}
@@ -98,9 +80,12 @@ function PropertyCard({
         <Button
           variant="ghost"
           className="mt-4 gap-2 p-0 text-sm text-gold hover:bg-transparent sm:mt-6"
+          asChild
         >
-          View Details
-          <ArrowUpRight className="h-4 w-4" />
+          <a href="#contact">
+            Enquire Now
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </Button>
       </div>
     </article>
@@ -108,56 +93,21 @@ function PropertyCard({
 }
 
 export default function FeaturedProperties() {
-  const [wishlist, setWishlist] = useState<number[]>([]);
-
-  const toggleWishlist = (id: number) => {
-    setWishlist((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    );
-  };
-
   return (
     <section id="properties" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-deep/20 to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          subtitle="Exclusive Collection"
-          title="Featured Luxury Properties"
-          description="Handpicked residences that define the pinnacle of luxury living."
+          subtitle="Apartment Layouts"
+          title={`${BRAND.name} — 3 Layout Options`}
+          description="One premium property with three thoughtfully designed layouts in Jala Hobli, Karnataka."
         />
 
-        <div className="mobile-scroll-x -mx-4 px-4 md:hidden">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {properties.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              wishlist={wishlist}
-              onToggleWishlist={toggleWishlist}
-              className="w-[88vw] max-w-[360px]"
-            />
+            <LayoutCard key={property.id} property={property} />
           ))}
-        </div>
-
-        <div className="hidden gap-8 md:grid md:grid-cols-2">
-          {properties.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              wishlist={wishlist}
-              onToggleWishlist={toggleWishlist}
-            />
-          ))}
-        </div>
-
-        <p className="mt-4 text-center text-[10px] tracking-widest text-soft-gray/30 uppercase md:hidden">
-          Swipe to explore
-        </p>
-
-        <div className="mt-10 text-center sm:mt-12">
-          <Button variant="outline" size="lg" className="w-full sm:w-auto">
-            View All Properties
-          </Button>
         </div>
       </div>
     </section>
