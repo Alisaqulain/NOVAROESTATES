@@ -6,19 +6,19 @@ const location = "Jala Hobli, Bengaluru North, Karnataka";
 export const properties = [
   {
     id: 1,
-    title: "3 BHK — Size 1",
+    title: "3 BHK — Layout 1",
     location,
     beds: 3,
-    baths: 2,
+    baths: 3,
     sqft: 1670,
     type: "Apartment",
     image: PROJECT_IMAGES.bedroom,
     featured: true,
-    features: ["1670 Sq.ft", "Premium Interiors", "Balcony View"],
+    features: ["1670 Sq.ft", "Balcony View"],
   },
   {
     id: 2,
-    title: "3 BHK — Size 2",
+    title: "3 BHK — Layout 2",
     location,
     beds: 3,
     baths: 3,
@@ -26,19 +26,19 @@ export const properties = [
     type: "Apartment",
     image: PROJECT_IMAGES.balconySunset,
     featured: true,
-    features: ["1785 Sq.ft", "Spacious Layout", "Club Access"],
+    features: ["1785 Sq.ft", "Spacious Layout"],
   },
   {
     id: 3,
     title: "4 BHK",
     location,
     beds: 4,
-    baths: 3,
+    baths: 4,
     sqft: 2168,
     type: "Apartment",
     image: PROJECT_IMAGES.swimmingPool,
     featured: true,
-    features: ["2168 Sq.ft", "Pool Access", "Family Friendly"],
+    features: ["2168 Sq.ft"],
   },
 ];
 
@@ -47,34 +47,19 @@ export const categories = [
     id: "apartments",
     title: "Apartments",
     count: 3,
+    countLabel: "Layouts",
     image: PROJECT_IMAGES.bedroom,
     description: "3 BHK and 4 BHK layouts with modern finishes",
   },
   {
-    id: "clubhouse",
-    title: "Clubhouse",
-    count: 1,
-    image: PROJECT_IMAGES.clubAmphitheater,
-    description: "Community club with amphitheater and social spaces",
-  },
-  {
-    id: "amenities",
-    title: "Amenities",
-    count: 25,
-    image: PROJECT_IMAGES.aerialAmenities,
-    description: "Sports courts, pool, and landscaped outdoor areas",
-  },
-  {
     id: "lifestyle",
     title: "Lifestyle",
-    count: 6,
     image: PROJECT_IMAGES.balconySunset,
-    description: "Balconies and terraces designed for everyday comfort",
+    simple: true,
   },
   {
     id: "community",
     title: "Community",
-    count: 1,
     image: PROJECT_IMAGES.heroEntrance,
     description: "Gated entrance with premium landscaping and security",
   },
@@ -138,7 +123,7 @@ export const faqs = [
   {
     question: "What apartment layouts are available?",
     answer:
-      "Three layouts are available: 3 BHK Size 1 (1670 sq.ft), 3 BHK Size 2 (1785 sq.ft), and 4 BHK (2168 sq.ft).",
+      "Three layouts are available: 3 BHK Layout 1 (1670 sq.ft), 3 BHK Layout 2 (1785 sq.ft), and 4 BHK (2168 sq.ft).",
   },
   {
     question: "How can I schedule a site visit?",
@@ -162,28 +147,28 @@ export const mapLocations = [
 
 export const timeline = [
   {
+    id: "2022-launch",
+    year: "2022",
+    title: "Project Launch",
+    description: "Shriram Sahaana launched at Jala Hobli, Bengaluru North, Karnataka.",
+  },
+  {
     id: "2024-phase1",
     year: "2024",
-    title: "Phase 1 Launch",
-    description: "First phase of Shriram Sahaana launched at Jala Hobli, Bengaluru North.",
+    title: "Phase I",
+    description: "First phase of development commenced.",
   },
   {
     id: "2025-phase2",
     year: "2025",
-    title: "Phase 2 Launch",
-    description: "Second phase launched with expanded towers and amenity development.",
+    title: "Phase II",
+    description: "Second phase launched with expanded towers and amenities.",
   },
   {
     id: "2026-phase3",
     year: "2026",
-    title: "Final Phase Launch",
-    description: "Final phase launched with premium 3 BHK and 4 BHK layout options.",
-  },
-  {
-    id: "2026-towers",
-    year: "2026",
-    title: "Tower 1 & 2 Completed",
-    description: "Construction of Tower 1 and Tower 2 completed with ongoing interior work.",
+    title: "Phase III",
+    description: "Tower 1 completed and Tower 2 construction underway.",
   },
   {
     id: "2029-delivery",

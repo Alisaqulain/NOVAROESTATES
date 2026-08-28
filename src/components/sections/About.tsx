@@ -4,7 +4,6 @@ import Image from "next/image";
 import { timeline, stats } from "@/lib/data";
 import Counter, { SectionHeading } from "@/components/animations/Counter";
 import { PROJECT_IMAGES } from "@/lib/images";
-import { BRAND } from "@/lib/brand";
 
 export default function About() {
   return (
@@ -34,34 +33,8 @@ export default function About() {
             <SectionHeading
               subtitle="About the Project"
               title="Premium Community Living in North Bengaluru"
-              description={`${BRAND.name} at Jala Hobli offers a secure gated community with 3 BHK and 4 BHK apartments, clubhouse, pool, and sports amenities in Karnataka.`}
               align="left"
             />
-
-            <div className="glass rounded-2xl p-6 md:p-8">
-              <p className="mb-3 text-sm tracking-wider text-gold uppercase">
-                {BRAND.name}
-              </p>
-              <p className="font-serif text-lg italic leading-relaxed text-soft-gray/80">
-                &ldquo;Experience thoughtfully designed interiors, balcony views, and
-                access to premium amenities at our Jala Hobli, Bengaluru North
-                address.&rdquo;
-              </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="relative h-10 w-10 overflow-hidden rounded-full">
-                  <Image
-                    src={PROJECT_IMAGES.lobby}
-                    alt="Shriram Sahaana lobby"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-white">{BRAND.name}</p>
-                  <p className="text-xs text-soft-gray/50">Under Construction</p>
-                </div>
-              </div>
-            </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4">
               {stats.map((stat) => (

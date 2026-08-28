@@ -2,12 +2,13 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Counter from "@/components/animations/Counter";
 import { PROJECT_IMAGES } from "@/lib/images";
 import { BRAND } from "@/lib/brand";
+import { CONTACT } from "@/lib/contact";
 
 const heroStats = [
   { value: 3, suffix: "", label: "Layouts" },
@@ -53,9 +54,9 @@ export default function Hero() {
             Karnataka
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-soft-gray/70 sm:mt-8 sm:text-lg md:text-xl">
-            Premium under-construction apartments with 3 BHK and 4 BHK layouts,
-            clubhouse, pool, and sports amenities at Jala Hobli, Bengaluru North.
+          <p className="mt-5 flex items-start gap-2 max-w-2xl text-sm leading-relaxed text-soft-gray/70 sm:mt-8 sm:text-base">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold/70" />
+            {CONTACT.address}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
