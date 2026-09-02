@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from "lucide-react";
 import { properties } from "@/lib/data";
@@ -19,13 +18,13 @@ function LayoutCard({
     <article
       className={`group relative overflow-hidden rounded-2xl bg-bg-card luxury-shadow sm:rounded-3xl ${className}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
+      <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={property.image}
           alt={property.title}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(max-width: 768px) 85vw, 33vw"
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+          sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-transparent opacity-80" />
 
@@ -97,11 +96,11 @@ export default function FeaturedProperties() {
     <section id="properties" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-deep/20 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Apartment Layouts"
           title={`${BRAND.name} — 3 Layout Options`}
-          description="One premium property with three thoughtfully designed layouts in Jala Hobli, Karnataka."
+          description="Premium 3 BHK and 4 BHK high-rise apartments in North Bengaluru."
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">

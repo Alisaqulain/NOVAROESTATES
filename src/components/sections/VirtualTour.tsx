@@ -9,39 +9,43 @@ export default function VirtualTour() {
   const featured = galleryImages[0];
 
   return (
-    <section id="gallery" className="section-padding relative">
+    <section id="gallery" className="section-padding relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Property Name"
           title={BRAND.propertyName}
-          description="Real photos of the entrance, clubhouse, pool, sports areas, and home interiors."
+          description="Premium 3 BHK and 4 BHK high-rise apartments in North Bengaluru."
         />
+      </div>
 
-        <div className="group relative aspect-video overflow-hidden rounded-3xl luxury-shadow">
+      <div className="relative mt-8 w-full">
+        <div className="group relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
           <Image
             src={featured.src}
             alt={featured.alt}
             fill
-            className="object-cover"
+            className="object-cover object-center"
             sizes="100vw"
             priority
           />
           <div className="absolute inset-0 bg-bg-dark/20" />
 
-          <div className="absolute bottom-6 left-6 right-6">
+          <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10">
             <p className="text-xs tracking-wider text-gold uppercase">Featured View</p>
-            <h3 className="font-serif text-2xl text-white">{BRAND.propertyName}</h3>
+            <h3 className="font-serif text-2xl text-white sm:text-3xl">{BRAND.propertyName}</h3>
           </div>
         </div>
+      </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <div className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {galleryImages.slice(1).map((image) => (
-            <div key={image.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <div key={image.src} className="relative aspect-[16/10] overflow-hidden rounded-2xl">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="(max-width: 768px) 50vw, 25vw"
               />
             </div>

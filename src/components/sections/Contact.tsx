@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/animations/Counter";
 import { CONTACT, INQUIRY_STATES } from "@/lib/contact";
+import { BRAND } from "@/lib/brand";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -16,43 +17,54 @@ export default function Contact() {
     setTimeout(() => setSubmitted(false), 3000);
   };
 
+  const contactItems = [
+    {
+      icon: MapPin,
+      title: "Property Address",
+      lines: [
+        {
+          text: CONTACT.address,
+          href: CONTACT.mapsUrl,
+        },
+      ],
+    },
+    {
+      icon: Phone,
+      title: "Call Us",
+      lines: [
+        { text: CONTACT.phoneDisplay, href: `tel:${CONTACT.phone}` },
+        { text: CONTACT.phoneSecondaryDisplay, href: `tel:${CONTACT.phoneSecondary}` },
+      ],
+    },
+    {
+      icon: Mail,
+      title: "Email Us",
+      lines: [
+        { text: CONTACT.email, href: `mailto:${CONTACT.email}` },
+        { text: CONTACT.emailSecondary, href: `mailto:${CONTACT.emailSecondary}` },
+      ],
+    },
+    {
+      icon: Clock,
+      title: "Visit Hours",
+      lines: [{ text: CONTACT.visitHours }],
+    },
+  ];
+
   return (
     <section id="contact" className="section-padding relative">
       <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/30 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Get In Touch"
-          title="Visit Shriram Sahaana"
-          description="Schedule a site visit or enquire about 3 BHK and 4 BHK layouts at Shriram Sahaana, Karnataka."
+          title={`Visit ${BRAND.name}`}
+          description="Premium 3 BHK and 4 BHK high-rise apartments in North Bengaluru."
         />
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
-            {[
-              {
-                icon: MapPin,
-                title: "Property Address",
-                detail: CONTACT.address,
-              },
-              {
-                icon: Phone,
-                title: "Call Us",
-                detail: CONTACT.phoneDisplay,
-                href: `tel:${CONTACT.phone}`,
-              },
-              {
-                icon: Mail,
-                title: "Email Us",
-                detail: CONTACT.email,
-                href: `mailto:${CONTACT.email}`,
-              },
-              {
-                icon: Clock,
-                title: "Visit Hours",
-                detail: "Mon - Sun: 10:00 AM - 7:00 PM",
-              },
-            ].map((item) => (
+            {contactItems.map((item) => (
               <div
                 key={item.title}
                 className="glass flex items-start gap-4 rounded-2xl p-6"
@@ -62,16 +74,25 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg text-white">{item.title}</h3>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="mt-1 text-sm text-soft-gray/60 transition-colors hover:text-gold"
-                    >
-                      {item.detail}
-                    </a>
-                  ) : (
-                    <p className="mt-1 text-sm text-soft-gray/60">{item.detail}</p>
-                  )}
+                  <div className="mt-1 space-y-1">
+                    {item.lines.map((line) =>
+                      "href" in line && line.href ? (
+                        <a
+                          key={line.text}
+                          href={line.href}
+                          target={line.href.startsWith("http") ? "_blank" : undefined}
+                          rel={line.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="block text-sm text-soft-gray/60 transition-colors hover:text-gold"
+                        >
+                          {line.text}
+                        </a>
+                      ) : (
+                        <p key={line.text} className="text-sm text-soft-gray/60">
+                          {line.text}
+                        </p>
+                      ),
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -165,7 +186,7 @@ export default function Contact() {
                 </label>
                 <textarea
                   className="flex min-h-[120px] w-full resize-none rounded-xl border border-gold/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-soft-gray/40 transition-colors focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20"
-                  placeholder="Tell us about your enquiry for Shriram Sahaana..."
+                  placeholder={`Tell us about your enquiry for ${BRAND.name}...`}
                   required
                 />
               </div>

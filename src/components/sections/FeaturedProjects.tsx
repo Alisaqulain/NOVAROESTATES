@@ -4,17 +4,19 @@ import Image from "next/image";
 import { MapPin, Calendar, Building } from "lucide-react";
 import { projects } from "@/lib/data";
 import { SectionHeading } from "@/components/animations/Counter";
+import { BRAND } from "@/lib/brand";
+import { CONTACT } from "@/lib/contact";
 
 function ProjectCard({ project }: { project: (typeof projects)[0] }) {
   return (
-    <article className="group relative mx-auto max-w-lg overflow-hidden rounded-2xl luxury-shadow sm:rounded-3xl">
-      <div className="relative aspect-[3/4] overflow-hidden">
+    <article className="group relative w-full overflow-hidden rounded-2xl luxury-shadow sm:rounded-3xl">
+      <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(max-width: 768px) 100vw, 512px"
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+          sizes="100vw"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/30 to-transparent" />
@@ -32,7 +34,14 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
             <p className="flex items-start gap-2 text-xs text-soft-gray/60 sm:text-sm">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/50" />
-              {project.location}
+              <a
+                href={CONTACT.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                {project.location}
+              </a>
             </p>
             <div className="flex items-center gap-3 text-xs text-soft-gray/50 sm:gap-4 sm:text-sm">
               <span className="flex items-center gap-1.5">
@@ -56,11 +65,11 @@ export default function FeaturedProjects() {
 
   return (
     <section id="projects" className="section-padding relative">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Our Project"
-          title="Shriram Sahaana"
-          description="One premium residential development with three apartment layout options in Karnataka."
+          title={BRAND.name}
+          description="Premium 3 BHK and 4 BHK high-rise apartments in North Bengaluru."
         />
 
         {project && <ProjectCard project={project} />}

@@ -59,8 +59,8 @@ export default function Footer() {
               />
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-soft-gray/50 sm:mt-6">
-              {BRAND.name} — premium apartments at Jala Hobli, Bengaluru North,
-              Karnataka. Choose from 3 BHK and 4 BHK layouts.
+              {BRAND.name} — premium 3 BHK and 4 BHK high-rise apartments in
+              Bagalur, North Bengaluru.
             </p>
 
             <div className="mt-6 space-y-2 text-sm text-soft-gray/50">
@@ -69,10 +69,25 @@ export default function Footer() {
                 <a href={`tel:${CONTACT.phone}`} className="transition-colors hover:text-gold">
                   {CONTACT.phoneDisplay}
                 </a>
+                {" · "}
+                <a
+                  href={`tel:${CONTACT.phoneSecondary}`}
+                  className="transition-colors hover:text-gold"
+                >
+                  {CONTACT.phoneSecondaryDisplay}
+                </a>
               </p>
               <p>
                 <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-gold">
                   {CONTACT.email}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${CONTACT.emailSecondary}`}
+                  className="transition-colors hover:text-gold"
+                >
+                  {CONTACT.emailSecondary}
                 </a>
               </p>
             </div>

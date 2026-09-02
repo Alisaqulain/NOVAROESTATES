@@ -18,20 +18,20 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Shriram Sahaana | Premium Apartments in Bangalore",
+  title: "Assetz Sora & Saki | Premium Apartments in Bangalore",
   description:
-    "Explore Shriram Sahaana at Jala Hobli, Bengaluru North, Karnataka. Premium 3 BHK and 4 BHK apartments with clubhouse, pool, and sports amenities.",
+    "Explore Assetz Sora & Saki at KIADB Aerospace Park, Bagalur, Jala Hobli, Bengaluru North. Premium 3 BHK and 4 BHK high-rise apartments with 30+ amenities.",
   keywords: [
-    "Shriram Sahaana",
-    "Karnataka apartments",
-    "Jala Hobli Bengaluru",
-    "Bagalur Village",
-    "premium homes Bangalore",
+    "Assetz Sora & Saki",
+    "Assetz Property Group",
+    "KIADB Aerospace Park",
+    "Bagalur Bengaluru",
+    "North Bangalore apartments",
   ],
   openGraph: {
-    title: "Shriram Sahaana | Premium Apartments in Karnataka",
+    title: "Assetz Sora & Saki | Premium Apartments in Karnataka",
     description:
-      "Premium 3 BHK and 4 BHK apartments at Shriram Sahaana, Jala Hobli, Karnataka.",
+      "Premium 3 BHK and 4 BHK apartments at Assetz Sora & Saki, Jala Hobli, Karnataka.",
     type: "website",
     locale: "en_IN",
     siteName: BRAND.name,
@@ -55,7 +55,7 @@ const jsonLd = {
   "@type": "RealEstateAgent",
   name: BRAND.name,
   description:
-    "Premium residential apartments at Shriram Sahaana, Jala Hobli, Bengaluru North, Karnataka.",
+    "Premium residential apartments at Assetz Sora & Saki, KIADB Aerospace Park, Jala Hobli, Bengaluru North, Karnataka.",
   telephone: CONTACT.phone,
   email: CONTACT.email,
   address: {

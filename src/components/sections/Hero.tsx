@@ -12,7 +12,7 @@ import { CONTACT } from "@/lib/contact";
 
 const heroStats = [
   { value: 3, suffix: "", label: "Layouts" },
-  { value: 25, suffix: "+", label: "Amenities" },
+  { value: 30, suffix: "+", label: "Amenities" },
   { value: 4, suffix: "", label: "BHK Max" },
 ];
 
@@ -28,35 +28,47 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src={PROJECT_IMAGES.heroEntrance}
-          alt={`${BRAND.name} gated entrance`}
+          alt={`${BRAND.name} residential towers`}
           fill
           priority
-          className="h-full w-full object-cover"
+          className="h-full w-full scale-105 object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-bg-dark/70 via-bg-dark/40 to-bg-dark" />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-dark/90 via-bg-dark/30 to-transparent md:from-bg-dark/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg-dark/75 via-bg-dark/35 to-bg-dark/90" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-28 sm:px-6 sm:pb-32 sm:pt-36 md:pb-40 md:pt-40 lg:px-8">
+      <div className="relative z-10 w-full px-4 pb-28 pt-28 sm:px-6 sm:pb-32 sm:pt-36 md:pb-40 md:pt-40 lg:px-10">
         <div className="max-w-4xl animate-fade-in">
           <div className="mb-4 flex items-center gap-3 md:mb-6">
             <div className="h-[1px] w-8 gold-gradient md:w-12" />
-            <span className="text-[10px] tracking-[0.25em] text-gold uppercase sm:text-xs sm:tracking-[0.4em]">
+            <span className="text-[10px] tracking-[0.25em] text-gold uppercase sm:text-xs sm:tracking-[0.35em]">
               {BRAND.tagline}
             </span>
           </div>
 
-          <h1 className="font-serif text-[2.25rem] leading-[1.08] text-white sm:text-5xl md:text-7xl lg:text-8xl">
-            Welcome to{" "}
+          <p className="text-sm tracking-[0.2em] text-soft-gray/80 uppercase sm:text-base">
+            {BRAND.heroLead}
+          </p>
+
+          <h1 className="mt-3 font-serif text-[2rem] leading-[1.1] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            Explore{" "}
             <span className="gold-text italic">{BRAND.name}</span>
-            <br />
-            Karnataka
           </h1>
 
-          <p className="mt-5 flex items-start gap-2 max-w-2xl text-sm leading-relaxed text-soft-gray/70 sm:mt-8 sm:text-base">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-soft-gray/80 sm:mt-6 sm:text-lg">
+            {BRAND.heroDescription}
+          </p>
+
+          <p className="mt-4 flex items-start gap-2 max-w-3xl text-sm leading-relaxed text-soft-gray/70 sm:mt-5 sm:text-base">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold/70" />
-            {CONTACT.address}
+            <a
+              href={CONTACT.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-gold"
+            >
+              {CONTACT.address}
+            </a>
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -69,7 +81,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-3 gap-2 sm:mt-16 sm:gap-4 md:mt-20 md:max-w-lg md:gap-6">
+        <div className="mt-10 grid max-w-xl grid-cols-3 gap-2 sm:mt-16 sm:gap-4 md:mt-20 md:gap-6">
           {heroStats.map((stat) => (
             <div
               key={stat.label}
