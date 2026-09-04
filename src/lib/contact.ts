@@ -5,8 +5,8 @@ export const CONTACT = {
   emailSecondary: "NOVAROESTATES@Gmail.com",
   phone: "+919591284431",
   phoneDisplay: "+91 95912 84431",
-  phoneSecondary: "+919886060102",
-  phoneSecondaryDisplay: "+91 98860 60102",
+  phoneSecondary: "+919880191516",
+  phoneSecondaryDisplay: "+91 98801 91516",
   whatsapp: "919591284431",
   address:
     "Bagalur Village and Survey No. 176 & 82 of Hoovinayakanahalli Village, Jala Hobli, Bengaluru North, Bengaluru Urban, Karnataka - 562149",
