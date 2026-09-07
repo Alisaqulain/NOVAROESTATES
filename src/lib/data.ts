@@ -123,7 +123,7 @@ export const faqs = [
   },
   {
     question: "What is the price of apartments at Assetz Sora & Saki?",
-    answer: `Homes start from approximately ₹1.85 Cr* for the 3 BHK. Pricing varies by configuration, floor, and view, and is revised periodically — WhatsApp us at ${CONTACT.phoneDisplay} or submit an enquiry for the current price sheet. (*Indicative starting price.)`,
+    answer: `Homes start from approximately ₹2.04 Cr* for the 3 BHK. Pricing varies by configuration, floor, and view, and is revised periodically — WhatsApp us at ${CONTACT.phoneDisplay} or submit an enquiry for the current price sheet. (*Indicative starting price.)`,
   },
   {
     question: "Who is the developer?",

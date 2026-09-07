@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
 
           <div className="flex gap-6 text-xs text-soft-gray/40">
-            <Link href="#" className="transition-colors hover:text-gold">
+            <Link href="/privacy-policy" className="transition-colors hover:text-gold">
               Privacy Policy
             </Link>
             <Link href="#" className="transition-colors hover:text-gold">
