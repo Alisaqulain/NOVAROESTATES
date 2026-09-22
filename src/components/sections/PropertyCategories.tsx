@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { categories } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
+import { SectionHeading } from "@/components/SectionHeading";
 
 type Category = (typeof categories)[number];
 
@@ -18,10 +16,12 @@ function CategoryCard({ cat }: { cat: Category }) {
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={cat.image}
-          alt={cat.title}
+          alt=""
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 100vw, 33vw"
+          loading="lazy"
+          quality={70}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/40 to-transparent" />
 

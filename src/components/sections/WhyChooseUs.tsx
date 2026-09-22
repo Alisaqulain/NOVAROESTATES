@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Shield,
   Gem,
@@ -9,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { whyChooseUs } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
+import { SectionHeading } from "@/components/SectionHeading";
 
 const iconMap: Record<string, LucideIcon> = {
   shield: Shield,

@@ -28,6 +28,63 @@ html {
   scroll-behavior: smooth;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9990;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(135deg, #d4af37 0%, #e5c56a 50%, #d4af37 100%);
+  pointer-events: none;
+}
+
+.nav-header {
+  background-color: rgba(7, 47, 40, 0.92);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav > summary .icon-close {
+  display: none;
+}
+
+.mobile-nav[open] > summary .icon-open {
+  display: none;
+}
+
+.mobile-nav[open] > summary .icon-close {
+  display: block;
+}
+
+html:has(.mobile-nav[open]) {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -288,28 +345,21 @@ body {
   border-radius: 3px;
 }
 
-@keyframes accordion-down {
-  from {
-    height: 0;
-  }
-  to {
-    height: var(--radix-accordion-content-height);
-  }
+/* WCAG AA contrast on the dark background */
+.text-soft-gray\/40,
+.text-soft-gray\/50,
+.text-soft-gray\/60 {
+  color: #d0d0d0;
 }
 
-@keyframes accordion-up {
-  from {
-    height: var(--radix-accordion-content-height);
-  }
-  to {
-    height: 0;
-  }
+.text-gold\/80 {
+  color: #e4c45c;
 }
 
-.animate-accordion-down {
-  animation: accordion-down 0.3s ease-out;
+.placeholder\:text-soft-gray\/40::placeholder {
+  color: #d0d0d0;
 }
 
-.animate-accordion-up {
-  animation: accordion-up 0.3s ease-out;
+details[open] > summary svg {
+  transform: rotate(180deg);
 }

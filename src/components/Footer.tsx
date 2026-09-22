@@ -1,19 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import { BRAND } from "@/lib/brand";
 import { CONTACT } from "@/lib/contact";
 import Link from "next/link";
-import {
-  Share2,
-  Globe,
-  AtSign,
-  MessageSquare,
-  ArrowUpRight,
-  Mail,
-} from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 
 const footerLinks = {
   Properties: [
@@ -35,10 +24,44 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Share2, href: "#", label: "Instagram" },
-  { icon: Globe, href: "#", label: "LinkedIn" },
-  { icon: AtSign, href: "#", label: "Twitter" },
-  { icon: MessageSquare, href: "#", label: "Facebook" },
+  {
+    href: "#",
+    label: "Instagram",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+        <rect width="20" height="20" x="2" y="2" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    href: "#",
+    label: "LinkedIn",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4zM8.5 8.5h3.8v2.1h.05c.53-1 1.84-2.2 3.79-2.2 4.05 0 4.8 2.67 4.8 6.14V24h-4v-7.7c0-1.84-.03-4.2-2.56-4.2-2.56 0-2.95 2-2.95 4.07V24h-4z" />
+      </svg>
+    ),
+  },
+  {
+    href: "#",
+    label: "Twitter",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M18.24 2H21l-6.51 7.44L22 22h-6.17l-4.82-6.3L5.4 22H2.63l6.97-7.97L2 2h6.32l4.36 5.77zm-1.08 18h1.7L6.95 3.91H5.13z" />
+      </svg>
+    ),
+  },
+  {
+    href: "#",
+    label: "Facebook",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+        <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4V10c0-.6.4-1 1-1z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function Footer() {
@@ -52,7 +75,7 @@ export default function Footer() {
             <div>
               <Image
                 src={BRAND.logo.src}
-                alt={BRAND.logo.alt}
+                alt="Novaro Estates"
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
                 sizes="(max-width: 768px) 200px, 260px"
@@ -93,17 +116,31 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="mt-8">
-              <p className="mb-3 text-xs tracking-wider text-gold uppercase">
+            <form className="mt-8" action="#contact">
+              <label htmlFor="newsletter-email" className="mb-3 block text-xs tracking-wider text-gold uppercase">
                 Newsletter
-              </p>
+              </label>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <Input type="email" placeholder="Your email" className="flex-1" />
-                <Button size="icon" variant="default" className="shrink-0 self-end sm:self-auto">
-                  <Mail className="h-4 w-4" />
-                </Button>
+                <Input
+                  id="newsletter-email"
+                  type="email"
+                  placeholder="Your email"
+                  className="flex-1"
+                  name="email"
+                  autoComplete="email"
+                />
+                <button
+                  type="submit"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full bg-gold text-emerald-deep sm:self-auto"
+                  aria-label="Subscribe"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </button>
               </div>
-            </div>
+            </form>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:contents">
@@ -115,10 +152,9 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group flex items-center gap-1 text-sm text-soft-gray/50 transition-colors hover:text-gold"
+                        className="text-sm text-soft-gray/50 transition-colors hover:text-gold"
                       >
                         {link.label}
-                        <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:opacity-100" />
                       </Link>
                     </li>
                   ))}
@@ -141,9 +177,9 @@ export default function Footer() {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/15 text-soft-gray/50 transition-colors hover:border-gold/40 hover:text-gold"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/15 text-sm text-soft-gray/50 transition-colors hover:border-gold/40 hover:text-gold"
               >
-                <social.icon className="h-4 w-4" />
+                {social.icon}
               </a>
             ))}
           </div>

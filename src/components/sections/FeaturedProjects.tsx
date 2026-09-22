@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import { MapPin, Calendar, Building } from "lucide-react";
 import { projects } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
+import { SectionHeading } from "@/components/SectionHeading";
 import { BRAND } from "@/lib/brand";
 import { CONTACT } from "@/lib/contact";
 
@@ -13,11 +11,12 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
       <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
         <Image
           src={project.image}
-          alt={project.name}
+          alt=""
           fill
           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 100vw, 1280px"
           loading="lazy"
+          quality={70}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/30 to-transparent" />
 

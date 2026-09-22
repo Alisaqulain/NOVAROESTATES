@@ -1,8 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import { timeline, stats } from "@/lib/data";
-import Counter, { SectionHeading } from "@/components/animations/Counter";
+import Counter from "@/components/animations/Counter";
+import { SectionHeading } from "@/components/SectionHeading";
 import { PROJECT_IMAGES } from "@/lib/images";
 
 export default function About() {
@@ -14,10 +13,12 @@ export default function About() {
             <div className="relative aspect-video overflow-hidden rounded-2xl sm:rounded-3xl">
               <Image
                 src={PROJECT_IMAGES.image2}
-                alt="Assetz Sora & Saki artist impression"
+                alt="Artist impression of the landscaped campus and clubhouse"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                quality={70}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/60 to-transparent" />
             </div>

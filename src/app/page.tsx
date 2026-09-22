@@ -1,22 +1,27 @@
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
+import PropertySearch from "@/components/sections/PropertySearch";
+import FeaturedProperties from "@/components/sections/FeaturedProperties";
+import About from "@/components/sections/About";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import PropertyCategories from "@/components/sections/PropertyCategories";
+import FeaturedProjects from "@/components/sections/FeaturedProjects";
+import InteractiveMap from "@/components/sections/InteractiveMap";
+import VirtualTour from "@/components/sections/VirtualTour";
+import InvestmentCalculator from "@/components/sections/InvestmentCalculator";
+import FAQ from "@/components/sections/FAQ";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/Footer";
+import MobileCTA from "@/components/MobileCTA";
 
-const Footer = dynamic(() => import("@/components/Footer"));
-const MobileCTA = dynamic(() => import("@/components/MobileCTA"));
-const PropertySearch = dynamic(() => import("@/components/sections/PropertySearch"));
-const FeaturedProperties = dynamic(() => import("@/components/sections/FeaturedProperties"));
-const About = dynamic(() => import("@/components/sections/About"));
-const WhyChooseUs = dynamic(() => import("@/components/sections/WhyChooseUs"));
-const PropertyCategories = dynamic(() => import("@/components/sections/PropertyCategories"));
-const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects"));
-const InteractiveMap = dynamic(() => import("@/components/sections/InteractiveMap"));
-const VirtualTour = dynamic(() => import("@/components/sections/VirtualTour"));
-const InvestmentCalculator = dynamic(() => import("@/components/sections/InvestmentCalculator"));
-const FAQ = dynamic(() => import("@/components/sections/FAQ"));
-const Contact = dynamic(() => import("@/components/sections/Contact"));
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const sent = (Array.isArray(params.sent) ? params.sent[0] : params.sent) === "1";
 
-export default function Home() {
   return (
     <>
       <Navbar />
@@ -30,9 +35,9 @@ export default function Home() {
         <FeaturedProjects />
         <InteractiveMap />
         <VirtualTour />
-        <InvestmentCalculator />
+        <InvestmentCalculator params={params} />
         <FAQ />
-        <Contact />
+        <Contact sent={sent} />
       </main>
       <Footer />
       <MobileCTA />

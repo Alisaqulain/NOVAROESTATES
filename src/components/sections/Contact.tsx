@@ -1,22 +1,10 @@
-"use client";
-
-import { useState } from "react";
-import { MapPin, Phone, Mail, MessageCircle, Send, Clock } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/animations/Counter";
-import { CONTACT, INQUIRY_STATES } from "@/lib/contact";
+import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+import { CONTACT } from "@/lib/contact";
 import { BRAND } from "@/lib/brand";
+import ContactForm from "@/components/sections/ContactForm";
 
-export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-  };
-
+export default function Contact({ sent = false }: { sent?: boolean }) {
   const contactItems = [
     {
       icon: MapPin,
@@ -82,12 +70,12 @@ export default function Contact() {
                           href={line.href}
                           target={line.href.startsWith("http") ? "_blank" : undefined}
                           rel={line.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="block text-sm text-soft-gray/60 transition-colors hover:text-gold"
+                          className="block text-sm text-soft-gray/80 transition-colors hover:text-gold"
                         >
                           {line.text}
                         </a>
                       ) : (
-                        <p key={line.text} className="text-sm text-soft-gray/60">
+                        <p key={line.text} className="text-sm text-soft-gray/80">
                           {line.text}
                         </p>
                       ),
@@ -117,86 +105,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="glass-strong luxury-shadow rounded-2xl p-6 sm:rounded-3xl sm:p-8 md:p-10"
-          >
-            <h3 className="font-serif text-2xl text-white">Send a Message</h3>
-            <p className="mt-2 text-sm text-soft-gray/60">
-              We will respond within 24 hours.
-            </p>
-
-            <div className="mt-8 space-y-5">
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                    First Name
-                  </label>
-                  <Input placeholder="John" required />
-                </div>
-                <div>
-                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                    Last Name
-                  </label>
-                  <Input placeholder="Doe" required />
-                </div>
-              </div>
-              <div>
-                <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                  Email
-                </label>
-                <Input type="email" placeholder={CONTACT.email} required />
-              </div>
-              <div>
-                <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                  Phone
-                </label>
-                <Input type="tel" placeholder={CONTACT.phoneDisplay} />
-              </div>
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                    State
-                  </label>
-                  <select
-                    required
-                    defaultValue=""
-                    className="flex h-11 w-full rounded-xl border border-gold/15 bg-white/5 px-4 text-sm text-white focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20"
-                  >
-                    <option value="" disabled className="bg-bg-dark">
-                      Select state
-                    </option>
-                    {INQUIRY_STATES.map((state) => (
-                      <option key={state} value={state} className="bg-bg-dark">
-                        {state}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                    City / Place
-                  </label>
-                  <Input placeholder="Where are you enquiring from?" required />
-                </div>
-              </div>
-              <div>
-                <label className="mb-2 block text-xs tracking-wider text-gold/80 uppercase">
-                  Message
-                </label>
-                <textarea
-                  className="flex min-h-[120px] w-full resize-none rounded-xl border border-gold/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-soft-gray/40 transition-colors focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20"
-                  placeholder={`Tell us about your enquiry for ${BRAND.name}...`}
-                  required
-                />
-              </div>
-            </div>
-
-            <Button type="submit" size="lg" className="mt-8 w-full gap-2">
-              {submitted ? "Message Sent!" : "Send Message"}
-              <Send className="h-4 w-4" />
-            </Button>
-          </form>
+          <ContactForm sent={sent} />
         </div>
       </div>
     </section>

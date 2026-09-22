@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import { galleryImages } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
+import { SectionHeading } from "@/components/SectionHeading";
 import { BRAND } from "@/lib/brand";
 
 export default function VirtualTour() {
@@ -22,11 +20,12 @@ export default function VirtualTour() {
         <div className="group relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
           <Image
             src={featured.src}
-            alt={featured.alt}
+            alt="Twilight skyline of the high-rise towers and landscaped grounds"
             fill
             className="object-cover object-center"
             sizes="100vw"
             loading="lazy"
+            quality={70}
           />
           <div className="absolute inset-0 bg-bg-dark/20" />
 
@@ -47,7 +46,7 @@ export default function VirtualTour() {
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 50vw, 25vw"
-                quality={70}
+                quality={65}
                 loading="lazy"
               />
             </div>

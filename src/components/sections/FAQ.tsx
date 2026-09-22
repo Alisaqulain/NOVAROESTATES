@@ -1,13 +1,5 @@
-"use client";
-
 import { faqs } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { SectionHeading } from "@/components/SectionHeading";
 import { BRAND } from "@/lib/brand";
 
 export default function FAQ() {
@@ -20,14 +12,28 @@ export default function FAQ() {
           description={`Everything you need to know about ${BRAND.name} and booking your home.`}
         />
 
-        <Accordion type="single" collapsible className="w-full">
+        <div className="w-full">
           {faqs.map((faq, i) => (
-            <AccordionItem key={i} value={`item-${i}`}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>{faq.answer}</AccordionContent>
-            </AccordionItem>
+            <details key={i} className="group border-b border-gold/10">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-serif text-base text-white transition-colors hover:text-gold sm:py-6 sm:text-lg">
+                {faq.question}
+                <svg
+                  className="h-5 w-5 shrink-0 text-gold transition-transform duration-200 group-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <p className="pb-6 pt-0 text-sm leading-relaxed text-soft-gray/80">
+                {faq.answer}
+              </p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

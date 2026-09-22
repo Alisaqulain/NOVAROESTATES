@@ -1,10 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import { MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from "lucide-react";
 import { properties } from "@/lib/data";
-import { SectionHeading } from "@/components/animations/Counter";
-import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/SectionHeading";
 import { BRAND } from "@/lib/brand";
 
 function LayoutCard({
@@ -21,7 +18,7 @@ function LayoutCard({
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={property.image}
-          alt={property.title}
+            alt=""
           fill
           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 100vw, 33vw"
@@ -38,7 +35,7 @@ function LayoutCard({
 
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
           <p className="font-serif text-2xl text-gold sm:text-3xl">
-            {property.sqft.toLocaleString()} sq.ft
+            {property.sqft.toLocaleString("en-IN")} sq.ft
           </p>
         </div>
       </div>
@@ -63,7 +60,7 @@ function LayoutCard({
           </span>
           <span className="flex items-center gap-1.5">
             <Maximize className="h-3.5 w-3.5 text-gold/50" />
-            {property.sqft.toLocaleString()} sqft
+            {property.sqft.toLocaleString("en-IN")} sqft
           </span>
         </div>
 
@@ -78,16 +75,13 @@ function LayoutCard({
           ))}
         </div>
 
-        <Button
-          variant="ghost"
-          className="mt-4 gap-2 p-0 text-sm text-gold hover:bg-transparent sm:mt-6"
-          asChild
+        <a
+          href="#contact"
+          className="mt-4 inline-flex items-center gap-2 text-sm text-gold sm:mt-6"
         >
-          <a href="#contact">
-            Enquire Now
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </Button>
+          Enquire Now
+          <ArrowUpRight className="h-4 w-4" />
+        </a>
       </div>
     </article>
   );

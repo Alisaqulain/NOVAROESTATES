@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
-import ClientProviders from "@/components/providers/ClientProviders";
+import Script from "next/script";
 import { CONTACT } from "@/lib/contact";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
@@ -9,7 +9,9 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  preload: true,
   adjustFontFallback: true,
 });
 
@@ -18,6 +20,7 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "700"],
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -43,6 +46,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google: "yquxVZzbTjgW1woXEUMQobWn9ELgjuQomgvYvkZjjIo",
   },
 };
 
@@ -78,17 +84,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable} scroll-smooth`}>
+    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <head>
-        <link rel="preload" href="/image1.jpeg" as="image" />
-        <link rel="preload" href="/novaro-logo.webp" as="image" type="image/webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-bg-dark font-sans text-white antialiased">
-        <ClientProviders>{children}</ClientProviders>
+        <div className="scroll-progress" aria-hidden />
+        {children}
+        <Script id="close-mobile-nav" strategy="afterInteractive">
+          {`document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var nav=document.querySelector('details.mobile-nav');if(!nav||!nav.open)return;if(t.closest('details.mobile-nav summary'))return;if(t.closest('details.mobile-nav a')||t.closest('.mobile-nav-overlay'))nav.removeAttribute('open');});`}
+        </Script>
       </body>
     </html>
   );
