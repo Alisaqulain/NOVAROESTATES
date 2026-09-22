@@ -9,12 +9,16 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "600", "700"],
+  adjustFontFallback: true,
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "700"],
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -76,6 +80,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable} scroll-smooth`}>
       <head>
+        <link rel="preload" href="/image1.jpeg" as="image" />
+        <link rel="preload" href="/novaro-logo.webp" as="image" type="image/webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

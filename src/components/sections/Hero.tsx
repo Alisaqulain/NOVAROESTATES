@@ -31,7 +31,8 @@ export default function Hero() {
           alt={`${BRAND.name} residential towers`}
           fill
           priority
-          className="h-full w-full scale-105 object-cover object-center"
+          quality={75}
+          className="h-full w-full object-cover object-center"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-bg-dark/75 via-bg-dark/35 to-bg-dark/90" />

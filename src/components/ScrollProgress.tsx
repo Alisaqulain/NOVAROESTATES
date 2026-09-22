@@ -1,19 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll } from "framer-motion";
 
 export default function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const [mounted, setMounted] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  useEffect(() => {
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const max = scrollHeight - clientHeight;
+      setProgress(max > 0 ? scrollTop / max : 0);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   return (
-    <motion.div
+    <div
       className="fixed top-0 left-0 right-0 z-[9990] h-[2px] origin-left gold-gradient"
-      style={{ scaleX: scrollYProgress }}
+      style={{ transform: `scaleX(${progress})` }}
+      aria-hidden
     />
   );
 }

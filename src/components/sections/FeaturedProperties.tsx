@@ -25,6 +25,8 @@ function LayoutCard({
           fill
           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(max-width: 768px) 100vw, 33vw"
+          quality={70}
+          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-transparent opacity-80" />
 

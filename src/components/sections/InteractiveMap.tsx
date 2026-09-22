@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
 import { mapLocations } from "@/lib/data";
 import { CONTACT } from "@/lib/contact";
@@ -8,6 +9,26 @@ import { SectionHeading } from "@/components/animations/Counter";
 
 export default function InteractiveMap() {
   const location = mapLocations[0];
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [showMap, setShowMap] = useState(false);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShowMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="map" className="section-padding relative">
@@ -18,15 +39,22 @@ export default function InteractiveMap() {
           description="KIADB Aerospace Park, Bagalur, North Bengaluru."
         />
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl glass-strong luxury-shadow sm:aspect-[21/9] sm:rounded-3xl">
-          <iframe
-            title={`${BRAND.name} location map, Karnataka`}
-            src={CONTACT.mapsEmbed}
-            className="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+        <div
+          ref={containerRef}
+          className="relative aspect-[4/3] overflow-hidden rounded-2xl glass-strong luxury-shadow sm:aspect-[21/9] sm:rounded-3xl"
+        >
+          {showMap ? (
+            <iframe
+              title={`${BRAND.name} location map, Karnataka`}
+              src={CONTACT.mapsEmbed}
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          ) : (
+            <div className="absolute inset-0 bg-emerald-deep/40" aria-hidden />
+          )}
 
           <div className="absolute bottom-4 left-4 right-4 rounded-2xl glass-strong p-4 sm:bottom-6 sm:left-6 sm:max-w-md sm:p-5">
             <div className="flex items-start gap-3">

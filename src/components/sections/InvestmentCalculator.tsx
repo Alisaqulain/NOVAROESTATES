@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
 import { Calculator, TrendingUp, Home } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,8 +9,6 @@ import { SectionHeading } from "@/components/animations/Counter";
 type Tab = "roi" | "mortgage";
 
 export default function InvestmentCalculator() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [activeTab, setActiveTab] = useState<Tab>("roi");
 
   const [roiInputs, setRoiInputs] = useState({
@@ -68,13 +65,7 @@ export default function InvestmentCalculator() {
           description="Make informed decisions with our advanced ROI and mortgage calculators."
         />
 
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="glass-strong luxury-shadow mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl"
-        >
+        <div className="glass-strong luxury-shadow mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl">
           <div className="flex border-b border-gold/10">
             {[
               { id: "roi" as Tab, label: "ROI Calculator", shortLabel: "ROI", icon: TrendingUp },
@@ -176,11 +167,9 @@ export default function InvestmentCalculator() {
                       </div>
                     </div>
                     <div className="mt-6 h-2 overflow-hidden rounded-full bg-emerald-deep">
-                      <motion.div
+                      <div
                         className="h-full gold-gradient"
-                        initial={{ width: 0 }}
-                        animate={isInView ? { width: `${Math.min(roi.roiPercent, 100)}%` } : {}}
-                        transition={{ duration: 1.5, delay: 0.5 }}
+                        style={{ width: `${Math.min(roi.roiPercent, 100)}%` }}
                       />
                     </div>
                   </div>
@@ -286,7 +275,7 @@ export default function InvestmentCalculator() {
               </Button>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

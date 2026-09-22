@@ -8,9 +8,9 @@ export const BRAND = {
   heroDescription:
     "Explore Assetz Sora & Saki — Premium 3 & 4 BHK residences in Bagalur, North Bangalore.",
   logo: {
-    src: "/novaro-logo.png",
+    src: "/novaro-logo.webp",
     alt: "Novaro Estates — Assetz Sora & Saki",
-    width: 480,
-    height: 480,
+    width: 240,
+    height: 80,
   },
 } as const;

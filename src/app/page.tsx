@@ -1,11 +1,11 @@
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MobileCTA from "@/components/MobileCTA";
 import Hero from "@/components/sections/Hero";
-import PropertySearch from "@/components/sections/PropertySearch";
-import FeaturedProperties from "@/components/sections/FeaturedProperties";
 
+const Footer = dynamic(() => import("@/components/Footer"));
+const MobileCTA = dynamic(() => import("@/components/MobileCTA"));
+const PropertySearch = dynamic(() => import("@/components/sections/PropertySearch"));
+const FeaturedProperties = dynamic(() => import("@/components/sections/FeaturedProperties"));
 const About = dynamic(() => import("@/components/sections/About"));
 const WhyChooseUs = dynamic(() => import("@/components/sections/WhyChooseUs"));
 const PropertyCategories = dynamic(() => import("@/components/sections/PropertyCategories"));

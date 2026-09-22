@@ -61,6 +61,7 @@ export default function Navbar() {
               width={BRAND.logo.width}
               height={BRAND.logo.height}
               priority
+              sizes="(max-width: 768px) 160px, 240px"
               className="h-14 w-auto max-w-[160px] rounded-md object-contain sm:h-16 sm:max-w-[190px] md:h-[4.5rem] md:max-w-[240px]"
             />
           </Link>

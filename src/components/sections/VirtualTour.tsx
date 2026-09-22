@@ -26,7 +26,7 @@ export default function VirtualTour() {
             fill
             className="object-cover object-center"
             sizes="100vw"
-            priority
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-bg-dark/20" />
 
@@ -47,6 +47,8 @@ export default function VirtualTour() {
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 50vw, 25vw"
+                quality={70}
+                loading="lazy"
               />
             </div>
           ))}

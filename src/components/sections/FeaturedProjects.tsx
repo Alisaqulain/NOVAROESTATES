@@ -16,8 +16,8 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           alt={project.name}
           fill
           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="100vw"
-          priority
+          sizes="(max-width: 768px) 100vw, 1280px"
+          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/30 to-transparent" />
 

@@ -55,6 +55,7 @@ export default function Footer() {
                 alt={BRAND.logo.alt}
                 width={BRAND.logo.width}
                 height={BRAND.logo.height}
+                sizes="(max-width: 768px) 200px, 260px"
                 className="h-16 w-auto max-w-[200px] rounded-md object-contain sm:h-20 sm:max-w-[260px]"
               />
             </div>

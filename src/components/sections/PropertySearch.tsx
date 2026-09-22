@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { Search, MapPin, IndianRupee, BedDouble, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,9 +12,6 @@ const selectClass =
   "flex h-12 w-full rounded-xl border border-gold/15 bg-white/5 px-4 text-base text-white backdrop-blur-sm transition-all focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/20 appearance-none";
 
 export default function PropertySearch() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
     <section id="search" className="relative -mt-12 section-padding pt-0 sm:-mt-16 md:-mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -28,13 +23,7 @@ export default function PropertySearch() {
           />
         </div>
 
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
-          className="glass-strong luxury-shadow relative z-20 mx-auto max-w-5xl rounded-2xl p-5 sm:rounded-3xl sm:p-6 md:p-10"
-        >
+        <div className="glass-strong luxury-shadow relative z-20 mx-auto max-w-5xl rounded-2xl p-5 sm:rounded-3xl sm:p-6 md:p-10">
           <div className="mb-5 md:hidden">
             <p className="text-[10px] tracking-[0.2em] text-gold uppercase">Find Your Estate</p>
             <h2 className="mt-1 font-serif text-2xl text-white">Search Properties</h2>
@@ -95,7 +84,7 @@ export default function PropertySearch() {
               Search Properties
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
