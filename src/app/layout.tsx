@@ -48,7 +48,10 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: "yquxVZzbTjgW1woXEUMQobWn9ELgjuQomgvYvkZjjIo",
+    google: [
+      "yquxVZzbTjgW1woXEUMQobWn9ELgjuQomgvYvkZjjIo",
+      "bZcj61oCqd8D2ZjEk1twyytx7UXyQtaIMi5kkDaOu_s",
+    ],
   },
 };
 
